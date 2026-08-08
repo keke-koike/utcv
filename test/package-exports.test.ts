@@ -9,7 +9,7 @@ describe("package exports", () => {
     const result = await execFileAsync(process.execPath, [
       "--input-type=module",
       "--eval",
-      'import { utcv } from "utcv"; console.log(typeof utcv);'
+      'import { utcv } from "@utcvjs/utcv"; console.log(typeof utcv);'
     ]);
 
     expect(result.stdout.trim()).toBe("function");
@@ -19,7 +19,7 @@ describe("package exports", () => {
     const result = await execFileAsync(process.execPath, [
       "--input-type=commonjs",
       "--eval",
-      'const { utcv } = require("utcv"); console.log(typeof utcv);'
+      'const { utcv } = require("@utcvjs/utcv"); console.log(typeof utcv);'
     ]);
 
     expect(result.stdout.trim()).toBe("function");

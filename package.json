@@ -1,5 +1,5 @@
 {
-  "name": "utcv",
+  "name": "@utcvjs/utcv",
   "version": "0.1.0",
   "description": "CLI/library for converting dates to Unix time.",
   "type": "module",

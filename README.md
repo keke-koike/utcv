@@ -5,7 +5,7 @@ An Unix time conversion CLI and TypeScript library.
 ## Install
 
 ```sh
-npm install -g utcv
+npm install -g @utcvjs/utcv
 ```
 
 ## CLI
@@ -32,14 +32,14 @@ utcv "2026/08/08 12:34:56"
 ## API
 
 ```ts
-import { utcv } from "utcv";
+import { utcv } from "@utcvjs/utcv";
 
 utcv("2026/08/08");
 utcv("2026/08/08 12:34:56", { unit: "milliseconds" });
 ```
 
 ```js
-const { utcv } = require("utcv");
+const { utcv } = require("@utcvjs/utcv");
 
 utcv("2026-08-08");
 ```
