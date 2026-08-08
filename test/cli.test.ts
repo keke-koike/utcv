@@ -1,4 +1,5 @@
 import { execFile } from "node:child_process";
+import { readFile } from "node:fs/promises";
 import { promisify } from "node:util";
 import { describe, expect, it } from "vitest";
 
@@ -19,8 +20,9 @@ describe("cli", () => {
   });
 
   it("prints version", async () => {
+    const pkg = JSON.parse(await readFile("package.json", "utf8")) as { version: string };
     const result = await runCli(["--version"]);
-    expect(result.stdout.trim()).toBe("0.1.0");
+    expect(result.stdout.trim()).toBe(pkg.version);
     expect(result.stderr).toBe("");
   });
 
