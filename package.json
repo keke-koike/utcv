@@ -27,9 +27,11 @@
   ],
   "scripts": {
     "build": "tsdown",
+    "fmt": "oxfmt src test",
+    "fmt:check": "oxfmt --check src test",
     "test": "pnpm build && vitest run",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "pnpm typecheck && pnpm test && npm pack --dry-run --cache ./.npm-cache"
+    "prepublishOnly": "pnpm fmt:check && pnpm typecheck && pnpm test && npm pack --dry-run --cache ./.npm-cache"
   },
   "engines": {
     "node": ">=20"
@@ -37,6 +39,7 @@
   "license": "MIT",
   "devDependencies": {
     "@types/node": "^26.2.0",
+    "oxfmt": "^0.63.0",
     "tsdown": "^0.22.14",
     "typescript": "^7.0.2",
     "vitest": "^4.1.10"

@@ -61,7 +61,7 @@ function parseArgs(argv: string[]): CliOptions {
     input: inputs[0],
     unit,
     help,
-    version
+    version,
   };
 }
 
