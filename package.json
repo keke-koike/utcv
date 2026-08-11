@@ -2,7 +2,20 @@
   "name": "@utcvjs/utcv",
   "version": "0.1.1",
   "description": "CLI/library for converting dates to Unix time.",
+  "keywords": [
+    "unix-time",
+    "timestamp",
+    "date",
+    "datetime",
+    "cli",
+    "timezone"
+  ],
   "type": "module",
+  "packageManager": "pnpm@10.14.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/keke-koike/utcv.git"
+  },
   "bin": {
     "utcv": "./dist/cli.js"
   },
