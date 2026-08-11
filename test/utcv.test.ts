@@ -48,7 +48,9 @@ describe("utcv", () => {
   });
 
   it("rejects mixed separators", () => {
-    expect(() => utcv("2026/08-08", { now })).toThrow("Invalid date: expected YYYY/MM/DD or YYYY-MM-DD");
+    expect(() => utcv("2026/08-08", { now })).toThrow(
+      "Invalid date: expected YYYY/MM/DD or YYYY-MM-DD",
+    );
   });
 
   it("rejects natural language", () => {

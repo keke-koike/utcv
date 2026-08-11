@@ -7,7 +7,7 @@ const execFileAsync = promisify(execFile);
 
 async function runCli(args: string[]) {
   return execFileAsync(process.execPath, ["dist/cli.js", ...args], {
-    cwd: process.cwd()
+    cwd: process.cwd(),
   });
 }
 
@@ -48,7 +48,7 @@ describe("cli", () => {
   it("rejects unquoted datetime arguments", async () => {
     await expect(runCli(["2026/08/08", "12:34:56"])).rejects.toMatchObject({
       code: 1,
-      stderr: 'Invalid arguments: quote datetime input like "2026/08/08 12:34:56"\n'
+      stderr: 'Invalid arguments: quote datetime input like "2026/08/08 12:34:56"\n',
     });
   });
 });

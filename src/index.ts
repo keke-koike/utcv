@@ -35,7 +35,15 @@ function createDate(input: string, now: Date): Date {
   const minute = parsed.minute ?? now.getMinutes();
   const second = parsed.second ?? now.getSeconds();
   const millisecond = parsed.hour === undefined ? now.getMilliseconds() : 0;
-  const date = new Date(parsed.year, parsed.month - 1, parsed.day, hour, minute, second, millisecond);
+  const date = new Date(
+    parsed.year,
+    parsed.month - 1,
+    parsed.day,
+    hour,
+    minute,
+    second,
+    millisecond,
+  );
 
   if (
     date.getFullYear() !== parsed.year ||
@@ -63,7 +71,7 @@ function parseInput(input: string): ParsedInput {
       day: toInt(day),
       hour: toInt(hour),
       minute: toInt(minute),
-      second: toInt(second)
+      second: toInt(second),
     };
 
     validateTime(parsed.hour, parsed.minute, parsed.second, input);
@@ -77,7 +85,7 @@ function parseInput(input: string): ParsedInput {
     return {
       year: toInt(year),
       month: toInt(month),
-      day: toInt(day)
+      day: toInt(day),
     };
   }
 
